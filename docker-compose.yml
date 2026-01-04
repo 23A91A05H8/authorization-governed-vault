@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  blockchain:
+    image: node:18-alpine
+    container_name: hardhat-node
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npx hardhat node
+    ports:
+      - "8545:8545"
+
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - blockchain
+    volumes:
+      - .:/app
