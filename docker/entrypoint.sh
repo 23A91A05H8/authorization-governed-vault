@@ -1,14 +1,15 @@
 #!/bin/sh
 set -e
 
-echo "Starting local Hardhat node..."
-npx hardhat node > node.log 2>&1 &
+echo "Starting Hardhat node..."
+./node_modules/.bin/hardhat node > node.log 2>&1 &
 
-# Give node time to start
 sleep 5
 
 echo "Compiling contracts..."
-npx hardhat compile
+./node_modules/.bin/hardhat compile
 
 echo "Deploying contracts..."
-npx hardhat run scripts/deploy.js --network localhost
+./node_modules/.bin/hardhat run scripts/deploy.js --network localhost
+
+tail -f /dev/null
